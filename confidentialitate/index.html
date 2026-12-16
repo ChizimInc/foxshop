@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Politica de confidențialitate</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap">
+<link rel="stylesheet" href="/assets/home.css">
+<style>
+  .doc{padding:32px 0 48px}
+  .doc h1{font-size:28px;font-weight:900;margin-bottom:6px}
+  .doc h2{font-size:18px;font-weight:800;margin:26px 0 8px}
+  .doc p,.doc li{color:#2C303D;font-size:15.5px}
+  .doc ul{padding-left:22px;margin:6px 0}
+  .doc li{margin:4px 0}
+  .back{display:inline-block;margin-bottom:18px;font-weight:800;color:var(--teal-d)}
+</style>
+</head>
+<body>
+<main class="doc"><div class="wrap">
+  <a class="back" href="/">← Pagina principală</a>
+  <h1>Politica de confidențialitate</h1>
+  <p id="op"></p>
+
+  <h2>1. Ce date colectăm</h2>
+  <p>Când plasezi o comandă, ne comunici numele, numărul de telefon și adresa / localitatea de livrare. Împreună cu comanda primim și produsul comandat, pagina de pe care ai comandat și parametrii de reclamă din link (UTM, fbclid), ca să știm din ce campanie a venit comanda.</p>
+
+  <h2>2. Pentru ce folosim datele</h2>
+  <ul>
+    <li>pentru a te suna și a confirma comanda;</li>
+    <li>pentru a livra produsul la adresa indicată;</li>
+    <li>pentru garanție și service, dacă este cazul;</li>
+    <li>pentru a evalua eficiența reclamelor noastre.</li>
+  </ul>
+
+  <h2>3. Cui transmitem datele</h2>
+  <p>Datele sunt introduse în sistemul nostru de evidență a comenzilor (CRM) și, în măsura necesară livrării, serviciului de curierat. Nu vindem datele tale.</p>
+
+  <h2>4. Cât păstrăm datele</h2>
+  <p>Păstrăm datele atât timp cât este necesar pentru executarea comenzii, garanție și obligațiile legale, apoi le ștergem.</p>
+
+  <h2>5. Cookie-uri și stocare locală</h2>
+  <p>Site-ul păstrează în browser, doar pe durata sesiunii, parametrii de reclamă din link și o notă că ai trimis deja o comandă (ca să nu se trimită de două ori).</p>
+
+  <h2>6. Drepturile tale</h2>
+  <p>Conform legislației Republicii Moldova privind protecția datelor cu caracter personal, ai dreptul de acces, rectificare, ștergere și opoziție. Poți depune și o plângere la Centrul Național pentru Protecția Datelor cu Caracter Personal.</p>
+
+  <h2>7. Contact</h2>
+  <p id="contact">Pentru orice solicitare privind datele tale, ne poți contacta.</p>
+</div></main>
+
+<footer class="foot"><div class="wrap" id="footInfo"></div></footer>
+
+<script src="/products.js"></script>
+<script src="/assets/common.js"></script>
+<script>
+(function () {
+  var s = (window.SHOP || {}).store || {}, U = window.Shop, e = U.esc;
+  var op = [];
+  if (s.legalName) op.push(e(s.legalName));
+  if (s.idno) op.push('IDNO ' + e(s.idno));
+  if (s.address) op.push('adresa: ' + e(s.address));
+  document.getElementById('op').innerHTML = op.length
+    ? 'Operatorul datelor este <b>' + op.join(', ') + '</b>' + (s.name ? ' (magazinul ' + e(s.name) + ')' : '') + '.'
+    : (s.name ? 'Operatorul datelor este magazinul ' + e(s.name) + '.' : '');
+  var c = [];
+  if (s.phone) c.push('telefon: <a href="' + e(U.telHref(s.phone)) + '">' + e(s.phone) + '</a>');
+  if (s.address) c.push('adresa: ' + e(s.address));
+  if (c.length) document.getElementById('contact').innerHTML = 'Pentru orice solicitare privind datele tale, ne poți contacta — ' + c.join('; ') + '.';
+  if (s.name) document.title = 'Politica de confidențialitate · ' + s.name;
+  var f = [];
+  if (s.legalName) f.push('<b>' + e(s.legalName) + '</b>');
+  if (s.idno) f.push('IDNO: ' + e(s.idno));
+  if (s.address) f.push('Adresă: ' + e(s.address));
+  document.getElementById('footInfo').innerHTML = f.join('<br>');
+  U.decorate(document);
+})();
+</script>
+</body>
+</html>

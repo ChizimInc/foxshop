@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magazin online · Moldova</title>
+<meta name="description" content="Echipamente pentru casă cu livrare în toată Moldova. Plata la primire, rate disponibile, garanție oficială.">
+<meta name="theme-color" content="#20222E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap">
+<link rel="stylesheet" href="/assets/home.css">
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="/">
+      <span class="logo" id="logo" aria-hidden="true"></span>
+      <span class="brand-name" id="storeName"></span>
+    </a>
+    <a class="callbtn" id="hdrCall" href="#" hidden>📞 <span></span></a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">MAGAZIN ONLINE · MOLDOVA</span>
+      <h1>Echipamente pentru casă cu livrare în toată Moldova</h1>
+      <p class="sub">Plata la primire · Rate disponibile · Garanție oficială</p>
+      <a class="btn btn-teal" href="#oferte" data-scroll="#oferte">VEZI OFERTELE</a>
+    </div>
+  </section>
+
+  <section class="sec" id="oferte" hidden>
+    <div class="wrap">
+      <h2>Ce căutați?</h2>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <section class="sec gray">
+    <div class="wrap">
+      <h2>De ce noi?</h2>
+      <div class="why">
+        <div class="why-i"><span>🚚</span><b>Livrare</b><small>în toată Moldova</small></div>
+        <div class="why-i"><span>💵</span><b>Plata la primire</b><small>verifici, apoi plătești</small></div>
+        <div class="why-i"><span>🛡️</span><b>Garanție</b><small>oficială</small></div>
+        <div class="why-i"><span>💳</span><b>Rate</b><small>disponibile</small></div>
+        <div class="why-i"><span>📞</span><b>Sunăm în 10 minute</b><small>după ce comanzi</small></div>
+        <div class="why-i"><span>✅</span><b>Produse originale</b><small>doar produse autentice</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dark" id="contact" hidden>
+    <div class="wrap center">
+      <h2>Ai întrebări? Suntem aici.</h2>
+      <div class="contact-btns">
+        <a class="btn btn-teal" id="callNow" href="#" hidden>SUNAȚI ACUM</a>
+        <a class="btn btn-wa" id="waNow" href="#" hidden target="_blank" rel="noopener">Scrieți pe WhatsApp</a>
+      </div>
+      <p class="hours" id="hours" hidden></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap" id="footInfo"></div>
+</footer>
+
+<noscript><p style="padding:16px;text-align:center">Activează JavaScript pentru a vedea ofertele.</p></noscript>
+
+<script src="/products.js"></script>
+<script src="/assets/common.js"></script>
+<script src="/assets/home.js"></script>
+</body>
+</html>
