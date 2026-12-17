@@ -217,6 +217,13 @@
 
   U.decorate(app);
 
+  /* ---------- Meta Pixel: date comune pentru evenimente ---------- */
+  function pixelData() {
+    var v = U.pixelValue(price);
+    return { content_name: p.name, content_ids: [p.key], content_type: 'product', value: v.value, currency: v.currency };
+  }
+  U.track('ViewContent', pixelData());
+
   /* ---------- Bara fixă: apare după hero, se ascunde la formular ---------- */
   (function () {
     var bar = document.getElementById('sticky'), hero = document.getElementById('hero'),
@@ -277,6 +284,14 @@
     f.elements[id].addEventListener('input', function () { setErr(id, ''); });
   });
 
+  // Pixel: InitiateCheckout o singură dată, când omul începe să completeze formularul
+  var started = false;
+  f.addEventListener('focusin', function () {
+    if (started) return;
+    started = true;
+    U.track('InitiateCheckout', pixelData());
+  });
+
   function showError() {
     var e = document.getElementById('formErr');
     e.innerHTML = 'Nu am putut trimite comanda. Încearcă din nou' +
@@ -331,7 +346,8 @@
     fetch(store.crmWebhook, { method: 'POST', mode: 'no-cors', body: body, signal: ctl ? ctl.signal : undefined, keepalive: true })
       .then(function () {
         try { sessionStorage.setItem(DUP_KEY, JSON.stringify({ phone: v.phone, t: Date.now() })); } catch (e) {}
-        showThanks(v.name);                                  // formularul dispare → nu se mai poate retrimite
+        U.track('Purchase', pixelData(), 'order-' + p.key + '-' + Date.now());
+        showThanks(v.name);                                 // formularul dispare → nu se mai poate retrimite
       })
       .catch(function () {
         sending = false; btn.disabled = false; btn.textContent = 'Trimite comanda';

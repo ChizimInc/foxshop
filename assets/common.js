@@ -62,8 +62,33 @@
     el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   });
 
+  // Meta Pixel: se încarcă doar dacă store.pixelId e completat
+  var store = (window.SHOP || {}).store || {};
+  if (store.pixelId) {
+    /* eslint-disable */
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    /* eslint-enable */
+    fbq('init', String(store.pixelId));
+    fbq('track', 'PageView');
+  }
+
+  // track('Purchase', {...}, 'id-unic'). Nu face nimic dacă Pixel-ul e dezactivat.
+  function track(event, data, eventId) {
+    if (!store.pixelId || typeof window.fbq !== 'function') return;
+    try { fbq('track', event, data || {}, eventId ? { eventID: eventId } : undefined); } catch (e) {}
+  }
+  // Valoarea în lei → { value, currency } în moneda acceptată de Meta
+  function pixelValue(lei) {
+    var rate = Number(store.pixelRate) || 1;
+    return { value: Math.round(Number(lei) / rate * 100) / 100, currency: store.pixelCurrency || 'EUR' };
+  }
+
   window.Shop = {
     params: params, decorate: decorate, esc: esc, money: money,
-    telHref: telHref, waHref: waHref
+    telHref: telHref, waHref: waHref, track: track, pixelValue: pixelValue
   };
 })();

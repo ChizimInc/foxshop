@@ -28,6 +28,12 @@ window.SHOP = {
     address: "Ștefan cel Mare 201",  // Adresa juridică
     currency: "lei",   // moneda afișată lângă prețuri
 
+    // Meta Pixel ("" = dezactivat). Meta nu acceptă MDL, așa că valoarea comenzii
+    // se trimite convertită: preț în lei / pixelRate, în moneda pixelCurrency.
+    pixelId: "1764413725111497",
+    pixelCurrency: "EUR",  // pune moneda contului de reclame (EUR sau USD)
+    pixelRate: 19.5,       // câți lei face 1 EUR (curs aproximativ, actualizează-l din când în când)
+
     // URL-ul webhook-ului CRM. Comenzile se trimit aici prin POST
     // (application/x-www-form-urlencoded). Dacă e gol, formularul arată eroare.
     crmWebhook: "https://script.google.com/macros/s/AKfycbyH_DHWjJxn2xohJhMHNdC_FDB_7r1NREUXcMXkMpWFEgboiv8feU-jJmuVxafzSB_S/exec"
