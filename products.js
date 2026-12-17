@@ -19,69 +19,111 @@ window.SHOP = {
 
   /* ---------------------------- MAGAZIN ---------------------------- */
   store: {
-    name: "",          // Numele magazinului (apare în header, footer, titlul paginilor)
-    phone: "",         // ex. "+373 69 123 456"
-    whatsapp: "",      // ex. "+373 69 123 456" (se folosesc doar cifrele)
-    hours: "",         // ex. "Luni–Sâmbătă, 9:00–18:00"
-    legalName: "",     // Denumirea juridică
-    idno: "",          // IDNO
-    address: "",       // Adresa juridică
+    name: "FoxShop",   // Numele magazinului (apare în header, footer, titlul paginilor)
+    phone: "+373 60 999 334",     // ex. "+373 69 123 456"
+    whatsapp: "+373 60 999 334",  // ex. "+373 69 123 456" (se folosesc doar cifrele)
+    hours: "Luni–Sâmbătă: 09:00–16:00, Duminică: 10:00–17:00",
+    legalName: "SRL FoxShop Market",  // Denumirea juridică
+    idno: "1024600029088",            // IDNO
+    address: "Ștefan cel Mare 201",  // Adresa juridică
     currency: "lei",   // moneda afișată lângă prețuri
 
     // URL-ul webhook-ului CRM. Comenzile se trimit aici prin POST
     // (application/x-www-form-urlencoded). Dacă e gol, formularul arată eroare.
-    crmWebhook: ""
+    crmWebhook: "https://script.google.com/macros/s/AKfycbyH_DHWjJxn2xohJhMHNdC_FDB_7r1NREUXcMXkMpWFEgboiv8feU-jJmuVxafzSB_S/exec"
   },
 
   /* ---------------------------- PRODUSE ---------------------------- */
   products: [
     {
       key: "boxa-karaoke",       // = folderul produsului și adresa /boxa-karaoke
-      name: "",                  // Numele produsului
-      icon: "",                  // emoji pentru cardul din pagina principală (opțional)
-      popular: false,            // true = apare ca „produs popular” pe pagina principală
+      name: "Boxă karaoke 80W pe roți",  // Numele produsului
+      icon: "🔊",                // emoji pentru cardul din pagina principală (opțional)
+      popular: true,             // true = apare ca „produs popular” pe pagina principală
 
-      price: 0,                  // Preț nou (număr, fără „lei”)
-      oldPrice: 0,               // Preț vechi REAL (0 = nu se afișează nici reducerea)
-      offerUntil: "",            // Termen ofertă REAL, format "2026-12-31" ("" = ascuns;
+      price: 1499,               // Preț nou (număr, fără „lei”)
+      oldPrice: 4409,            // Preț vechi REAL (0 = nu se afișează nici reducerea)
+      offerUntil: "2026-12-31",  // Termen ofertă REAL, format "2026-12-31" ("" = ascuns;
                                  //   după această dată dispare singur)
 
       // ---- Hero ----
-      headline: "",              // Titlu „problemă → soluție”. Dacă e gol, se folosește numele
-      intro: "",                 // 1–2 propoziții sub titlu
-      heroSpecs: [],             // exact 3 specificații scurte, ex. ["10 W", "Bluetooth", "8 ore"]
+      headline: "Telefonul nu se aude afară. Asta se aude.",
+      intro: "Pui muzica de pe telefon, iar boxa o duce în toată curtea. Bas curat, fără hârâit.",
+      heroSpecs: ["80W", "2 difuzoare de 8″", "Pe roți"],
 
       // ---- „Știi cum e” ----
-      situations: [],            // 3 situații frustrante, ex. ["Vecinii bat în perete la 21:00."]
-      solution: "",              // textul din caseta portocalie cu soluția
+      situations: [
+        "Pui muzică de pe telefon sau de pe o boxă mică. În casă sună ok.",
+        "Ieși în curte și sunetul dispare. Dai volumul la maxim și începe să hârâie.",
+        "Până la urmă stați toți lângă telefon, ca să auziți ceva."
+      ],
+      solution: "Boxa asta are 80W și două difuzoare mari de 8 inch. Afară sunetul nu se pierde, iar basul se simte și la volum mediu.",
 
       // ---- Tabel comparativ ----
-      comparison: [],            // [{ ordinary: "Varianta obișnuită…", ours: "Produsul acesta…" }]
+      comparison: [
+        { ordinary: "5–20W", ours: "80W" },
+        { ordinary: "1 difuzor mic", ours: "2 difuzoare de 8″" },
+        { ordinary: "Afară se pierde", ours: "Umple curtea" },
+        { ordinary: "Fără microfon", ours: "Microfon inclus" },
+        { ordinary: "Fără lumini", ours: "Lumini RGB" }
+      ],
 
       // ---- Frază de impact (cu al doilea buton) ----
-      impact: "",
+      impact: "Aceeași muzică de pe telefon. Altă curte.",
 
       // ---- „Ce primești” (grilă 2x3, se afișează primele 6) ----
-      features: [],              // [{ icon: "🔋", title: "8 ore", text: "…" }]
+      features: [
+        { icon: "🔊", title: "80W · Se aude afară", text: "Putere reală, nu umflată pe cutie." },
+        { icon: "🎵", title: "2 × 8″ · Bas fără hârâit", text: "Un difuzor pe bas, unul pe voce." },
+        { icon: "🛞", title: "O tragi ca pe troler", text: "Roți și mâner telescopic, fără cărat în brațe." },
+        { icon: "🔋", title: "3–5 h fără priză", text: "Baterie reîncărcabilă, o iei unde vrei." },
+        { icon: "🌈", title: "Lumini RGB seara", text: "Atmosferă în curte după apus." },
+        { icon: "🎤", title: "Microfon inclus", text: "Wireless, pentru când ai chef să cânți." }
+      ],
 
       // ---- Specificații tehnice ----
-      specs: {},                 // { "Putere": "10 W", "Greutate": "400 g" }
+      specs: {
+        "Putere": "80W",
+        "Difuzoare": "2 × 8 inch",
+        "Bluetooth": "v5.3",
+        "Conectivitate": "BT / USB / SD / AUX",
+        "Baterie": "3–5 ore",
+        "Încărcare": "5–7 ore",
+        "Microfon": "Wireless, inclus",
+        "Lumini": "RGB LED",
+        "Telecomandă": "Da, inclusă",
+        "Dimensiuni": "80 × 27,5 cm",
+        "Greutate": "~7,5 kg",
+        "Transport": "Roți + mâner telescopic"
+      },
 
       // ---- În cutie ----
-      box: [],                   // ["Boxa", "Cablu USB", "Manual"]
+      box: [
+        "Boxă cu 2 difuzoare de 8″",
+        "Microfon wireless",
+        "Telecomandă",
+        "Cablu de încărcare",
+        "Cablu AUX",
+        "Manual de utilizare"
+      ],
 
       // ---- Garanție / livrare / rate ----
-      warranty: "",              // ex. "12 luni garanție oficială"
-      delivery: "",              // ex. "Livrare în toată Moldova, 1–2 zile"
+      warranty: "Garanție 30 de zile. Dacă se strică în primele 30 de zile, o reparăm gratuit.",
+      delivery: "Livrare în toată Moldova în 2–3 zile. Verifici la curier și abia apoi plătești cash.",
       installments: "",          // ex. "Rate de la 150 lei/lună" ("" = ascuns)
 
       // ---- Recenzii REALE ----
       // rating (1–5) e opțional; nota medie se calculează doar din recenziile care au rating.
-      reviews: [],               // [{ name: "Ion", city: "Bălți", text: "…", rating: 5 }]
+      reviews: [
+        { name: "Vasile", city: "Chișinău", text: "Aveam o boxă mică, afară nu se auzea nimic. Asta umple toată curtea, iar luminile fac atmosferă seara." },
+        { name: "Cristian", city: "Comrat", text: "O trag pe roți până la mașină și o iau la lac. Afară basul nu se pierde. Prietenii n-au crezut cât a costat." },
+        { name: "Andrei", city: "Bălți", text: "Basul se simte bine și la volum mediu. Stăm pe terasă câteva ore cu ea pornită, fără priză." },
+        { name: "Gheorghe", city: "Soroca", text: "Credeam că nu vine. A venit în 2 zile, totul în cutie. Am verificat-o la curier și abia apoi am plătit." }
+      ],
 
       // ---- Poze ----
       images: {
-        hero: "",                // ex. "/img/boxa-karaoke/hero.webp"
+        hero: "/img/boxa-karaoke/hero.jpg",
         infographics: []         // 2–3 imagini, ex. ["/img/boxa-karaoke/info-1.webp"]
       }
     }
