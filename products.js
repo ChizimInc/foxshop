@@ -20,8 +20,8 @@ window.SHOP = {
   /* ---------------------------- MAGAZIN ---------------------------- */
   store: {
     name: "FoxShop",   // Numele magazinului (apare în header, footer, titlul paginilor)
-    phone: "+373 60 999 334",     // ex. "+373 69 123 456"
-    whatsapp: "+373 60 999 334",  // ex. "+373 69 123 456" (se folosesc doar cifrele)
+    phone: "+373 60 999 331",     // ex. "+373 69 123 456"
+    whatsapp: "+373 60 999 331",  // ex. "+373 69 123 456" (se folosesc doar cifrele)
     hours: "Luni–Sâmbătă: 09:00–16:00, Duminică: 10:00–17:00",
     legalName: "SRL FoxShop Market",  // Denumirea juridică
     idno: "1024600029088",            // IDNO
