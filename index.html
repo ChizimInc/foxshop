@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Magazin online · Moldova</title>
-<meta name="description" content="Echipamente pentru casă cu livrare în toată Moldova. Plata la primire, rate disponibile, garanție oficială.">
+<meta name="description" id="metaDesc" content="Echipamente pentru casă cu livrare în toată Moldova. Plata la primire, rate disponibile, garanție oficială.">
 <meta name="theme-color" content="#20222E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,40 +26,43 @@
 <main>
   <section class="hero">
     <div class="wrap">
-      <span class="eyebrow">MAGAZIN ONLINE · MOLDOVA</span>
-      <h1>Echipamente pentru casă cu livrare în toată Moldova</h1>
-      <p class="sub">Plata la primire · Rate disponibile · Garanție oficială</p>
-      <a class="btn btn-teal" href="#oferte" data-scroll="#oferte">VEZI OFERTELE</a>
+      <div class="hero-top">
+        <span class="eyebrow" data-i18n="eyebrow">MAGAZIN ONLINE · MOLDOVA</span>
+        <span id="langSlot"></span>
+      </div>
+      <h1 data-i18n="h1">Echipamente pentru casă cu livrare în toată Moldova</h1>
+      <p class="sub" data-i18n="sub">Plata la primire · Rate disponibile · Garanție oficială</p>
+      <a class="btn btn-teal" href="#oferte" data-scroll="#oferte" data-i18n="seeOffers">VEZI OFERTELE</a>
     </div>
   </section>
 
   <section class="sec" id="oferte" hidden>
     <div class="wrap">
-      <h2>Ce căutați?</h2>
+      <h2 data-i18n="lookingFor">Ce căutați?</h2>
       <div class="cards" id="cards"></div>
     </div>
   </section>
 
   <section class="sec gray">
     <div class="wrap">
-      <h2>De ce noi?</h2>
+      <h2 data-i18n="whyUs">De ce noi?</h2>
       <div class="why">
-        <div class="why-i"><span>🚚</span><b>Livrare</b><small>în toată Moldova</small></div>
-        <div class="why-i"><span>💵</span><b>Plata la primire</b><small>verifici, apoi plătești</small></div>
-        <div class="why-i"><span>🛡️</span><b>Garanție</b><small>oficială</small></div>
-        <div class="why-i"><span>💳</span><b>Rate</b><small>disponibile</small></div>
-        <div class="why-i"><span>📞</span><b>Sunăm în 10 minute</b><small>după ce comanzi</small></div>
-        <div class="why-i"><span>✅</span><b>Produse originale</b><small>doar produse autentice</small></div>
+        <div class="why-i"><span>🚚</span><b data-i18n="w1">Livrare</b><small data-i18n="w1s">în toată Moldova</small></div>
+        <div class="why-i"><span>💵</span><b data-i18n="w2">Plata la primire</b><small data-i18n="w2s">verifici, apoi plătești</small></div>
+        <div class="why-i"><span>🛡️</span><b data-i18n="w3">Garanție</b><small data-i18n="w3s">oficială</small></div>
+        <div class="why-i"><span>💳</span><b data-i18n="w4">Rate</b><small data-i18n="w4s">disponibile</small></div>
+        <div class="why-i"><span>📞</span><b data-i18n="w5">Sunăm în 10 minute</b><small data-i18n="w5s">după ce comanzi</small></div>
+        <div class="why-i"><span>✅</span><b data-i18n="w6">Produse originale</b><small data-i18n="w6s">doar produse autentice</small></div>
       </div>
     </div>
   </section>
 
   <section class="sec dark" id="contact" hidden>
     <div class="wrap center">
-      <h2>Ai întrebări? Suntem aici.</h2>
+      <h2 data-i18n="questions">Ai întrebări? Suntem aici.</h2>
       <div class="contact-btns">
-        <a class="btn btn-teal" id="callNow" href="#" hidden>SUNAȚI ACUM</a>
-        <a class="btn btn-wa" id="waNow" href="#" hidden target="_blank" rel="noopener">Scrieți pe WhatsApp</a>
+        <a class="btn btn-teal" id="callNow" href="#" hidden data-i18n="callNow">SUNAȚI ACUM</a>
+        <a class="btn btn-wa" id="waNow" href="#" hidden target="_blank" rel="noopener" data-i18n="waNow">Scrieți pe WhatsApp</a>
       </div>
       <p class="hours" id="hours" hidden></p>
     </div>

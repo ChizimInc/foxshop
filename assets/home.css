@@ -22,9 +22,17 @@ a{color:inherit}
 
 /* Hero */
 .hero{background:linear-gradient(135deg,#20222E 0%,#1B2A4A 100%);color:#fff;padding:44px 0 48px}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--teal);border:1px solid rgba(21,157,200,.5);border-radius:999px;padding:6px 12px}
 .hero h1{font-size:32px;line-height:1.1;font-weight:900;margin:18px 0 12px;letter-spacing:-.01em}
 .sub{color:#C9D1E0;font-size:15px;margin-bottom:26px}
+
+/* Comutator de limbă RO | RU */
+.lang{flex:none;display:inline-flex;gap:2px;padding:3px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06)}
+.lang button{min-width:44px;min-height:38px;padding:0 12px;border:0;border-radius:999px;background:none;color:#fff;font:800 13px Inter,sans-serif;letter-spacing:.06em;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--teal);color:var(--navy)}
+.lang.on-light{border-color:var(--line);background:var(--light)}
+.lang.on-light button{color:var(--navy)}
 
 /* Buttoane */
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:16px 20px;border-radius:14px;border:0;font:800 16px Inter,sans-serif;letter-spacing:.02em;text-align:center;text-decoration:none;cursor:pointer}
@@ -69,6 +77,11 @@ a{color:inherit}
 .foot{background:#171923;color:#AEB6C7;font-size:12.5px;padding:26px 0 32px;line-height:1.7}
 .foot b{color:#fff}
 .foot a{color:#AEB6C7}
+
+@media (max-width:419px){
+  .eyebrow{font-size:11px;letter-spacing:.06em;padding:6px 10px;white-space:nowrap}
+  .lang button{min-width:40px;padding:0 10px}
+}
 
 @media (min-width:700px){
   .hero{padding:64px 0 68px}

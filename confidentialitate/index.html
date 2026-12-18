@@ -16,17 +16,20 @@
   .doc p,.doc li{color:#2C303D;font-size:15.5px}
   .doc ul{padding-left:22px;margin:6px 0}
   .doc li{margin:4px 0}
-  .back{display:inline-block;margin-bottom:18px;font-weight:800;color:var(--teal-d)}
+  .doc-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+  .back{font-weight:800;color:var(--teal-d)}
 </style>
 </head>
 <body>
 <main class="doc"><div class="wrap">
-  <a class="back" href="/">← Pagina principală</a>
+
+  <div lang="ro" data-l="ro">
+  <div class="doc-top"><a class="back" href="/">← Pagina principală</a><span class="js-lang"></span></div>
   <h1>Politica de confidențialitate</h1>
-  <p id="op"></p>
+  <p class="js-op"></p>
 
   <h2>1. Ce date colectăm</h2>
-  <p>Când plasezi o comandă, ne comunici numele, numărul de telefon și adresa / localitatea de livrare. Împreună cu comanda primim și produsul comandat, pagina de pe care ai comandat și parametrii de reclamă din link (UTM, fbclid), ca să știm din ce campanie a venit comanda.</p>
+  <p>Când plasezi o comandă, ne comunici numele, numărul de telefon și adresa / localitatea de livrare. Împreună cu comanda primim și produsul comandat, limba în care ai folosit site-ul, pagina de pe care ai comandat și parametrii de reclamă din link (UTM, fbclid), ca să știm din ce campanie a venit comanda.</p>
 
   <h2>2. Pentru ce folosim datele</h2>
   <ul>
@@ -44,14 +47,50 @@
   <p>Păstrăm datele atât timp cât este necesar pentru executarea comenzii, garanție și obligațiile legale, apoi le ștergem.</p>
 
   <h2>5. Cookie-uri și stocare locală</h2>
-  <p>Site-ul păstrează în browser, doar pe durata sesiunii, parametrii de reclamă din link și o notă că ai trimis deja o comandă (ca să nu se trimită de două ori).</p>
+  <p>Site-ul păstrează în browser limba aleasă (română sau rusă) și, doar pe durata sesiunii, parametrii de reclamă din link și o notă că ai trimis deja o comandă (ca să nu se trimită de două ori).</p>
   <p>Meta Pixel folosește cookie-uri (de ex. <code>_fbp</code>, <code>_fbc</code>) ca să recunoască browserul și să lege vizita de reclama pe care ai apăsat. Le poți șterge sau bloca din setările browserului; poți gestiona și reclamele afișate în setările contului Facebook.</p>
 
   <h2>6. Drepturile tale</h2>
   <p>Conform legislației Republicii Moldova privind protecția datelor cu caracter personal, ai dreptul de acces, rectificare, ștergere și opoziție. Poți depune și o plângere la Centrul Național pentru Protecția Datelor cu Caracter Personal.</p>
 
   <h2>7. Contact</h2>
-  <p id="contact">Pentru orice solicitare privind datele tale, ne poți contacta.</p>
+  <p class="js-contact">Pentru orice solicitare privind datele tale, ne poți contacta.</p>
+  </div>
+
+  <div lang="ru" data-l="ru" hidden>
+  <div class="doc-top"><a class="back" href="/">← Главная страница</a><span class="js-lang"></span></div>
+  <h1>Политика конфиденциальности</h1>
+  <p class="js-op"></p>
+
+  <h2>1. Какие данные мы собираем</h2>
+  <p>Когда вы оформляете заказ, вы сообщаете нам имя, номер телефона и адрес / населённый пункт доставки. Вместе с заказом мы получаем заказанный товар, язык, на котором вы пользовались сайтом, страницу, с которой был сделан заказ, и рекламные параметры из ссылки (UTM, fbclid), чтобы знать, из какой кампании пришёл заказ.</p>
+
+  <h2>2. Для чего мы используем данные</h2>
+  <ul>
+    <li>чтобы позвонить вам и подтвердить заказ;</li>
+    <li>чтобы доставить товар по указанному адресу;</li>
+    <li>для гарантии и сервиса, если это понадобится;</li>
+    <li>чтобы оценивать эффективность нашей рекламы.</li>
+  </ul>
+
+  <h2>3. Кому мы передаём данные</h2>
+  <p>Данные вносятся в нашу систему учёта заказов (CRM) и, в той мере, в какой это нужно для доставки, передаются курьерской службе. Мы не продаём ваши данные.</p>
+  <p>Сайт использует Meta Pixel (Meta Platforms Ireland Ltd.), чтобы измерять эффективность рекламы в Facebook и Instagram. Пиксель передаёт в Meta, какие страницы вы посещаете, какой товар смотрели и что вы оформили заказ, с его суммой. Ваше имя, телефон и адрес в Meta не передаются.</p>
+
+  <h2>4. Как долго мы храним данные</h2>
+  <p>Мы храним данные столько, сколько нужно для выполнения заказа, гарантии и требований закона, а затем удаляем их.</p>
+
+  <h2>5. Cookie и локальное хранилище</h2>
+  <p>Сайт сохраняет в браузере выбранный язык (румынский или русский), а только на время сеанса — рекламные параметры из ссылки и отметку о том, что вы уже отправили заказ (чтобы он не отправился дважды).</p>
+  <p>Meta Pixel использует cookie (например, <code>_fbp</code>, <code>_fbc</code>), чтобы узнавать браузер и связывать визит с рекламой, по которой вы перешли. Их можно удалить или заблокировать в настройках браузера, а показ рекламы можно настроить в аккаунте Facebook.</p>
+
+  <h2>6. Ваши права</h2>
+  <p>Согласно законодательству Республики Молдова о защите персональных данных, вы имеете право на доступ к данным, их исправление и удаление, а также право возразить против их обработки. Вы также можете подать жалобу в Национальный центр по защите персональных данных.</p>
+
+  <h2>7. Контакты</h2>
+  <p class="js-contact">По любым вопросам о ваших данных вы можете связаться с нами.</p>
+  </div>
+
 </div></main>
 
 <footer class="foot"><div class="wrap" id="footInfo"></div></footer>
@@ -60,23 +99,35 @@
 <script src="/assets/common.js"></script>
 <script>
 (function () {
-  var s = (window.SHOP || {}).store || {}, U = window.Shop, e = U.esc;
+  var U = window.Shop, e = U.esc, t = U.t;
+  var s = U.loc((window.SHOP || {}).store || {});
+  var block = document.querySelector('[data-l="' + U.lang + '"]') || document.querySelector('[data-l="ro"]');
+  [].forEach.call(document.querySelectorAll('[data-l]'), function (b) { b.hidden = b !== block; });
+  var q = function (c) { return block.querySelector(c); };
+  q('.js-lang').outerHTML = U.langSwitch('on-light');
+
   var op = [];
   if (s.legalName) op.push(e(s.legalName));
   if (s.idno) op.push('IDNO ' + e(s.idno));
-  if (s.address) op.push('adresa: ' + e(s.address));
-  document.getElementById('op').innerHTML = op.length
-    ? 'Operatorul datelor este <b>' + op.join(', ') + '</b>' + (s.name ? ' (magazinul ' + e(s.name) + ')' : '') + '.'
-    : (s.name ? 'Operatorul datelor este magazinul ' + e(s.name) + '.' : '');
+  if (s.address) op.push(t({ ro: 'adresa: ', ru: 'адрес: ' }) + e(s.address));
+  q('.js-op').innerHTML = op.length
+    ? t({ ro: 'Operatorul datelor este <b>', ru: 'Оператор данных — <b>' }) + op.join(', ') + '</b>' +
+      (s.name ? t({ ro: ' (magazinul ', ru: ' (магазин ' }) + e(s.name) + ')' : '') + '.'
+    : (s.name ? t({ ro: 'Operatorul datelor este magazinul ', ru: 'Оператор данных — магазин ' }) + e(s.name) + '.' : '');
   var c = [];
-  if (s.phone) c.push('telefon: <a href="' + e(U.telHref(s.phone)) + '">' + e(s.phone) + '</a>');
-  if (s.address) c.push('adresa: ' + e(s.address));
-  if (c.length) document.getElementById('contact').innerHTML = 'Pentru orice solicitare privind datele tale, ne poți contacta — ' + c.join('; ') + '.';
-  if (s.name) document.title = 'Politica de confidențialitate · ' + s.name;
+  if (s.phone) c.push(t({ ro: 'telefon: ', ru: 'телефон: ' }) + '<a href="' + e(U.telHref(s.phone)) + '">' + e(s.phone) + '</a>');
+  if (s.address) c.push(t({ ro: 'adresa: ', ru: 'адрес: ' }) + e(s.address));
+  if (c.length) q('.js-contact').innerHTML = t({
+    ro: 'Pentru orice solicitare privind datele tale, ne poți contacta — ',
+    ru: 'По любым вопросам о ваших данных вы можете связаться с нами — '
+  }) + c.join('; ') + '.';
+
+  var title = t({ ro: 'Politica de confidențialitate', ru: 'Политика конфиденциальности' });
+  document.title = s.name ? title + ' · ' + s.name : title;
   var f = [];
   if (s.legalName) f.push('<b>' + e(s.legalName) + '</b>');
   if (s.idno) f.push('IDNO: ' + e(s.idno));
-  if (s.address) f.push('Adresă: ' + e(s.address));
+  if (s.address) f.push(t({ ro: 'Adresă: ', ru: 'Адрес: ' }) + e(s.address));
   document.getElementById('footInfo').innerHTML = f.join('<br>');
   U.decorate(document);
 })();

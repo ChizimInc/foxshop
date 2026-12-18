@@ -62,6 +62,52 @@
     el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   });
 
+  /* ---------- Limba: RO implicit, RU la alegere ----------
+     Ordinea: ?lang=ru în link → alegerea salvată în browser → română. */
+  var LANGS = ['ro', 'ru'], LANG_KEY = 'shop_lang', SWITCH_KEY = 'shop_lang_switch';
+  function readLang() {
+    var q = new URLSearchParams(location.search).get('lang');
+    if (LANGS.indexOf(q) > -1) { try { localStorage.setItem(LANG_KEY, q); } catch (e) {} return q; }
+    try { var s = localStorage.getItem(LANG_KEY); if (LANGS.indexOf(s) > -1) return s; } catch (e) {}
+    return 'ro';
+  }
+  var lang = readLang();
+  document.documentElement.lang = lang;
+
+  // Pagina a fost reîncărcată doar pentru schimbarea limbii → nu numărăm din nou vizita în Pixel
+  var langReload = false;
+  try { langReload = sessionStorage.getItem(SWITCH_KEY) === '1'; sessionStorage.removeItem(SWITCH_KEY); } catch (e) {}
+
+  // t({ ro: '...', ru: '...' }) → textul în limba curentă (cu româna ca rezervă)
+  function t(d) { return d[lang] != null ? d[lang] : d.ro; }
+  // loc(produs) → produsul cu câmpurile din blocul `ru` peste cele românești
+  function loc(o) {
+    if (!o || lang === 'ro' || !o[lang]) return o;
+    var r = {}, k;
+    for (k in o) if (LANGS.indexOf(k) < 0) r[k] = o[k];
+    for (k in o[lang]) r[k] = o[lang][k];
+    return r;
+  }
+  // Comutatorul RO | RU
+  function langSwitch(cls) {
+    return '<div class="lang' + (cls ? ' ' + cls : '') + '" role="group" aria-label="Limba / Язык">' +
+      LANGS.map(function (l) {
+        return '<button type="button" data-lang="' + l + '" lang="' + l + '" aria-pressed="' + (l === lang) + '">' + l.toUpperCase() + '</button>';
+      }).join('') + '</div>';
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-lang]');
+    if (!b) return;
+    var l = b.getAttribute('data-lang');
+    if (l === lang || LANGS.indexOf(l) < 0) return;
+    try { localStorage.setItem(LANG_KEY, l); sessionStorage.setItem(SWITCH_KEY, '1'); } catch (err) {}
+    var u = new URL(location.href);
+    if (l === 'ro') u.searchParams.delete('lang'); else u.searchParams.set('lang', l);
+    var next = u.pathname + u.search + u.hash;
+    if (next === location.pathname + location.search + location.hash) location.reload();
+    else location.href = next;
+  });
+
   // Meta Pixel: se încarcă doar dacă store.pixelId e completat
   var store = (window.SHOP || {}).store || {};
   if (store.pixelId) {
@@ -73,7 +119,7 @@
     document,'script','https://connect.facebook.net/en_US/fbevents.js');
     /* eslint-enable */
     fbq('init', String(store.pixelId));
-    fbq('track', 'PageView');
+    if (!langReload) fbq('track', 'PageView');
   }
 
   // track('Purchase', {...}, 'id-unic'). Nu face nimic dacă Pixel-ul e dezactivat.
@@ -89,6 +135,7 @@
 
   window.Shop = {
     params: params, decorate: decorate, esc: esc, money: money,
-    telHref: telHref, waHref: waHref, track: track, pixelValue: pixelValue
+    telHref: telHref, waHref: waHref, track: track, pixelValue: pixelValue,
+    lang: lang, langReload: langReload, t: t, loc: loc, langSwitch: langSwitch
   };
 })();

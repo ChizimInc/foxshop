@@ -43,7 +43,14 @@ a{color:inherit}
 .hero-media::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:65%;background:linear-gradient(to top,#241714 4%,rgba(36,23,20,0))}
 .disc{position:absolute;top:16px;right:16px;z-index:2;width:78px;height:78px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;text-align:center;font:900 24px/1 Montserrat,sans-serif;border:3px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.35);transform:rotate(-8deg)}
 .hero-text{position:relative;z-index:1;max-width:700px;margin:-130px auto 0;padding:0 16px 84px}
-.hero.no-img .hero-text{margin-top:0;padding-top:44px}
+.hero.no-img .hero-text{margin-top:0;padding-top:76px}
+
+/* ---- Comutator de limbă RO | RU (colțul stâng al hero-ului) ---- */
+.hero-lang{position:absolute;z-index:3;top:16px;left:16px}
+.hero.no-img .hero-lang{left:max(16px,calc(50% - 334px))}
+.lang{display:inline-flex;gap:2px;padding:3px;border-radius:999px;border:1px solid rgba(255,246,241,.45);background:rgba(36,23,20,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.lang button{min-width:44px;min-height:38px;padding:0 12px;border:0;border-radius:999px;background:none;color:#FFF6F1;font:800 13px 'Open Sans',sans-serif;letter-spacing:.06em;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--grad);color:#241714}
 .hero.no-img .disc{top:16px}
 .spec-tag{display:inline-flex;flex-wrap:wrap;gap:4px 10px;align-items:center;background:rgba(255,246,241,.14);border:1px solid rgba(255,246,241,.35);border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px;margin-bottom:14px;backdrop-filter:blur(4px)}
 .spec-tag i{font-style:normal;color:var(--orange)}
